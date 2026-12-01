@@ -11,10 +11,12 @@
     document.write('<script src="wa-chat.js?v=20261127b"><\/script>');
     document.write('<script src="cookie-fix.js?v=20261127d"><\/script>');
     document.write('<script src="ux-clicks.js?v=20261201c"><\/script>');
+    document.write('<script src="worn-use.js?v=20261201d"><\/script>');
   } else {
     if (!window.__waChatBoot) load('wa-chat.js?v=20261127b');
     if (!window.__cookieFix) load('cookie-fix.js?v=20261127d');
     if (!window.__uxClicks) load('ux-clicks.js?v=20261201c');
+    if (!window.__wornUse) load('worn-use.js?v=20261201d');
   }
 
   (function cookieModalCss(){
