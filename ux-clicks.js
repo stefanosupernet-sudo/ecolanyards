@@ -1,4 +1,4 @@
-/* Click che rispondono, nav Portabadge/Similpelle, cookie più basso. */
+/* Click che rispondono, nav Portabadge/Similpelle, cookie compatto. */
 (function () {
   if (window.__uxClicks) return;
   window.__uxClicks = 1;
@@ -27,9 +27,9 @@
     '.brand-card.is-opening{outline:2px solid #2e7d32}',
     '.section-flash{animation:secFlash 1s ease}',
     '@keyframes secFlash{50%{background:#f1f8e9}}',
-    '#cookieBanner .cookie-inner{max-height:38vh!important;padding:12px 14px 14px!important}',
+    '#cookieBanner .cookie-inner{max-height:none!important;overflow:visible!important;padding:12px 14px 14px!important}',
     '#cookieBanner .cookie-actions{flex-direction:row!important;flex-wrap:wrap!important}',
-    '#cookieBanner .cookie-btn.accept,#cookieBanner .cookie-btn.reject{flex:1 1 42%!important}',
+    '#cookieBanner .cookie-btn.accept,#cookieBanner .cookie-btn.reject{flex:1 1 42%!important;display:block!important;visibility:visible!important}',
     '#cookieBanner .cookie-btn.prefs{flex:1 1 100%!important;min-height:36px!important;background:transparent!important;border:none!important;text-decoration:underline;color:#ddd!important;font-weight:600!important}',
     'body.cookie-pad{scroll-padding-bottom:220px}'
   ].join('');
@@ -131,6 +131,13 @@
     cards.forEach(function (c) { grid.appendChild(c); });
   }
 
+  function shortenCookie() {
+    var text = document.querySelector('#cookieBanner .cookie-text');
+    if (!text || text.dataset.short) return;
+    text.dataset.short = '1';
+    text.innerHTML = '<strong>Cookie</strong><span class="cookie-reassure">Accetta o Rifiuta: poi puoi vedere i prodotti.</span>';
+  }
+
   function padCookie() {
     var b = document.getElementById('cookieBanner');
     if (!b || !b.classList.contains('show')) {
@@ -177,11 +184,12 @@
     trustLinks();
     faqDetails();
     promoteSimilpelle();
+    shortenCookie();
     padCookie();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
-  setTimeout(boot, 600);
-  setTimeout(promoteSimilpelle, 1200);
+  setTimeout(boot, 700);
+  setTimeout(promoteSimilpelle, 1600);
   window.addEventListener('resize', padCookie);
 })();
