@@ -10,11 +10,11 @@
   if (document.readyState === 'loading') {
     document.write('<script src="wa-chat.js?v=20261127b"><\/script>');
     document.write('<script src="cookie-fix.js?v=20261127d"><\/script>');
-    document.write('<script src="ux-clicks.js?v=20261201b"><\/script>');
+    document.write('<script src="ux-clicks.js?v=20261201c"><\/script>');
   } else {
     if (!window.__waChatBoot) load('wa-chat.js?v=20261127b');
     if (!window.__cookieFix) load('cookie-fix.js?v=20261127d');
-    if (!window.__uxClicks) load('ux-clicks.js?v=20261201b');
+    if (!window.__uxClicks) load('ux-clicks.js?v=20261201c');
   }
 
   (function cookieModalCss(){
