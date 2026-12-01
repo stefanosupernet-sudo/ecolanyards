@@ -29,9 +29,9 @@
     '@keyframes secFlash{50%{background:#f1f8e9}}',
     '#cookieBanner .cookie-inner{max-height:none!important;overflow:visible!important;padding:12px 14px 14px!important}',
     '#cookieBanner .cookie-actions{flex-direction:row!important;flex-wrap:wrap!important}',
-    '#cookieBanner .cookie-btn.accept,#cookieBanner .cookie-btn.reject{flex:1 1 42%!important;display:block!important;visibility:visible!important}',
-    '#cookieBanner .cookie-btn.prefs{flex:1 1 100%!important;min-height:36px!important;background:transparent!important;border:none!important;text-decoration:underline;color:#ddd!important;font-weight:600!important}',
-    'body.cookie-pad{scroll-padding-bottom:220px}'
+    '#cookieBanner .cookie-btn.accept,#cookieBanner .cookie-btn.reject{flex:1 1 46%!important;width:auto!important;min-width:0!important;display:block!important;visibility:visible!important}',
+    '#cookieBanner .cookie-btn.prefs{flex:1 1 100%!important;width:100%!important;min-height:36px!important;background:transparent!important;border:none!important;text-decoration:underline;color:#ddd!important;font-weight:600!important}',
+    'body.cookie-pad{scroll-padding-bottom:180px}'
   ].join('');
   document.head.appendChild(css);
 
@@ -56,15 +56,11 @@
         r.textContent = 'Realizzazioni';
         nav.appendChild(r);
       }
-      nav.querySelectorAll('a').forEach(function (a) {
-        var p = absPath(a.getAttribute('href') || '');
-        if (p && p === location.pathname) a.setAttribute('aria-current', 'page');
-      });
     });
   }
 
   function heroPicks() {
-    if (!/\/ecolanyards\/?$|\/index\.html$/.test(location.pathname) && !/\/(index\.html)?$/.test(location.pathname)) return;
+    if (!/\/ecolanyards\/?$|\/index\.html$/.test(location.pathname)) return;
     var hero = document.querySelector('section.hero');
     if (!hero || hero.querySelector('.hero-picks')) return;
     if (/realizzazioni|chi-siamo|laccetti|portabadge/i.test(location.pathname)) return;
@@ -141,11 +137,9 @@
   function padCookie() {
     var b = document.getElementById('cookieBanner');
     if (!b || !b.classList.contains('show')) {
-      document.body.classList.remove('cookie-pad');
       document.body.style.paddingBottom = '';
       return;
     }
-    document.body.classList.add('cookie-pad');
     document.body.style.paddingBottom = (b.offsetHeight + 8) + 'px';
   }
 
@@ -166,15 +160,7 @@
         void el.offsetWidth;
         el.classList.add('section-flash');
       }
-      return;
     }
-    try {
-      var u = new URL(a.href, location.href);
-      if (u.origin === location.origin && u.pathname === location.pathname && !u.hash && !a.hasAttribute('download')) {
-        e.preventDefault();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    } catch (err) {}
   }, true);
 
   function boot() {
@@ -191,5 +177,4 @@
   else boot();
   setTimeout(boot, 700);
   setTimeout(promoteSimilpelle, 1600);
-  window.addEventListener('resize', padCookie);
 })();
