@@ -38,7 +38,7 @@
   }
 
   function removePoliestere15() {
-    document.querySelectorAll('.card, .related-item').forEach(function (el) {
+    document.querySelectorAll('.card, .product-card, .related-item').forEach(function (el) {
       var t = (el.textContent || '') + ' ' + (el.getAttribute('href') || '') + ' ' + ((el.querySelector('a') || {}).href || '');
       if (/poliestere\s+singolo\s+15|poliestere-singolo-15/i.test(t)) el.remove();
     });

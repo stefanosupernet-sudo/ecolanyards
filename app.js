@@ -8,15 +8,17 @@
   }
 
   if (document.readyState === 'loading') {
-    document.write('<script src="wa-chat.js?v=20261127b"><\/script>');
+    document.write('<script src="wa-chat.js?v=20261209a"><\/script>');
     document.write('<script src="cookie-fix.js?v=20261127d"><\/script>');
     document.write('<script src="ux-clicks.js?v=20261201c"><\/script>');
     document.write('<script src="worn-use.js?v=20261201d"><\/script>');
+    document.write('<script src="ux-stability.js?v=20261209a"><\/script>');
   } else {
-    if (!window.__waChatBoot) load('wa-chat.js?v=20261127b');
+    if (!window.__waChatBoot) load('wa-chat.js?v=20261209a');
     if (!window.__cookieFix) load('cookie-fix.js?v=20261127d');
     if (!window.__uxClicks) load('ux-clicks.js?v=20261201c');
     if (!window.__wornUse) load('worn-use.js?v=20261201d');
+    if (!window.__uxStability) load('ux-stability.js?v=20261209a');
   }
 
   (function cookieModalCss(){
@@ -109,11 +111,11 @@
   else enhanceListing();
 
   load('https://cdn.jsdelivr.net/gh/stefanosupernet-sudo/ecolanyards@c928dc99a2491efc36f87dccd251f37dc2377464/app.js', function(){
-    load('catalog-update.js?v=20261117c', function(){
+    load('catalog-update.js?v=20261209a', function(){
       load('ux-abc.js?v=20261023abc', function(){
         load('ux-clarity.js?v=20261030c', function(){
           load('ux-audit-fix.js?v=20261116a', function(){
-            if(!window.__fabBoot) load('fab.js?v=20261110grazie');
+            if(!window.__fabBoot) load('fab.js?v=20261209a');
           });
         });
       });

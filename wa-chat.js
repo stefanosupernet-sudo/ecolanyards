@@ -97,8 +97,15 @@
       phone_number: '3358109363'
     });
     var url = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(text);
-    var w = window.open(url, '_blank', 'noopener');
-    if (!w) location.href = url;
+    var opened = false;
+    try {
+      var w = window.open(url, '_blank');
+      if (w) {
+        opened = true;
+        try { w.opener = null; } catch (e) {}
+      }
+    } catch (e) {}
+    if (!opened) location.href = url;
     close();
   }
 

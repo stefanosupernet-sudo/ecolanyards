@@ -125,22 +125,29 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       e.stopImmediatePropagation();
+      if (form.dataset.sending === '1') return;
+      form.dataset.sending = '1';
       var btn = form.querySelector('button[type=submit]');
       var t = btn ? btn.textContent : '';
       if (btn) { btn.disabled = true; btn.textContent = 'Invio in corso...'; }
-      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
+      var opts = { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } };
+      if (ctrl) opts.signal = ctrl.signal;
+      fetch(form.action, opts)
         .then(function (r) {
-          if (r.ok) {
-            window.dataLayer = window.dataLayer || [];
-            var prod = form.querySelector('[name=prodotto]');
-            window.dataLayer.push({ event: 'invio_form_contatti', form_name: 'scheda_prodotto', product_name: prod ? prod.value : '', event_category: 'conversion' });
-            form.dataset.submitted = '1';
-            window.location.href = 'grazie.html';
-            return;
-          } else throw 0;
+          if (!r.ok) throw 0;
+          window.dataLayer = window.dataLayer || [];
+          var prod = form.querySelector('[name=prodotto]');
+          window.dataLayer.push({ event: 'invio_form_contatti', form_name: 'scheda_prodotto', product_name: prod ? prod.value : '', event_category: 'conversion' });
+          form.dataset.submitted = '1';
+          window.location.href = 'grazie.html';
         })
-        .catch(function () { form.submit(); })
-        .finally(function () { if (btn) { btn.disabled = false; btn.textContent = t; } });
+        .catch(function () {
+          form.dataset.submitted = '1';
+          HTMLFormElement.prototype.submit.call(form);
+        })
+        .finally(function () { clearTimeout(timer); });
     }, true);
   }
 
