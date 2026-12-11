@@ -139,9 +139,22 @@
           if (!r.ok) throw 0;
           window.dataLayer = window.dataLayer || [];
           var prod = form.querySelector('[name=prodotto]');
-          window.dataLayer.push({ event: 'invio_form_contatti', form_name: 'scheda_prodotto', product_name: prod ? prod.value : '', event_category: 'conversion' });
-          form.dataset.submitted = '1';
-          window.location.href = 'grazie.html';
+          var gone = false;
+          function go() {
+            if (gone) return;
+            gone = true;
+            form.dataset.submitted = '1';
+            window.location.href = 'grazie.html';
+          }
+          window.dataLayer.push({
+            event: 'invio_form_contatti',
+            form_name: 'scheda_prodotto',
+            product_name: prod ? prod.value : '',
+            event_category: 'conversion',
+            eventCallback: go,
+            eventTimeout: 1500
+          });
+          setTimeout(go, 1800);
         })
         .catch(function () {
           form.dataset.submitted = '1';

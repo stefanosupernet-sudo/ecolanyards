@@ -115,7 +115,7 @@
       load('ux-abc.js?v=20261023abc', function(){
         load('ux-clarity.js?v=20261030c', function(){
           load('ux-audit-fix.js?v=20261116a', function(){
-            if(!window.__fabBoot) load('fab.js?v=20261209a');
+            if(!window.__fabBoot) load('fab.js?v=20261211a');
           });
         });
       });
