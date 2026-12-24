@@ -5,9 +5,11 @@ body{font-family:system-ui,sans-serif;background:#f5f7f5;color:#333;line-height:
 header{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08);position:sticky;top:0;z-index:100}
 .header-top{background:var(--dark);color:#fff;padding:8px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.95rem}
 .header-top a{color:#fff;text-decoration:none;font-weight:600}
-.header-main{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:1400px;margin:0 auto}
+.header-main{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:1400px;margin:0 auto;gap:12px;flex-wrap:wrap}
 .logo img{height:55px}
-nav a{color:var(--primary);text-decoration:none;margin-left:22px;font-weight:600}
+header nav{display:flex;flex-wrap:wrap}
+nav a{color:var(--primary);text-decoration:none;margin-left:16px;font-weight:600}
+nav a.active{color:var(--accent)}
 .wa-banner{background:#25D366;color:#fff;text-align:center;padding:12px 16px;font-size:1.05rem;font-weight:700}
 .wa-banner a{color:#fff;text-decoration:underline}
 .breadcrumb{max-width:1000px;margin:16px auto 0;padding:0 20px;font-size:.9rem;color:#666}
@@ -35,8 +37,14 @@ nav a{color:var(--primary);text-decoration:none;margin-left:22px;font-weight:600
 .related-item p{font-size:.85rem;margin-top:8px;font-weight:600}
 footer{background:var(--dark);color:#fff;padding:40px 20px;text-align:center}
 footer a{color:#a5d6a7}
+.footer-nav{margin-top:12px}
 .footer-wa-line{margin-top:12px;font-size:1.05rem;font-weight:700}
 .footer-wa-line a{color:#25D366;text-decoration:underline}
+.product-details{max-width:1000px;margin:0 auto 40px;padding:0 20px 10px}
+.product-details h2{color:var(--dark);margin:22px 0 10px;font-size:1.2rem}
+.product-details p,.product-details li{color:#444;line-height:1.65}
+.product-details ul{margin:8px 0 8px 1.2rem}
+.product-faq{background:#fff;border-radius:10px;padding:14px 18px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .contact-fab{position:fixed;bottom:25px;right:25px;z-index:999;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:12px}
 .contact-fab-main{width:60px;height:60px;background:var(--primary);border-radius:50%;border:none;cursor:pointer;color:#fff;font-size:1.4rem;box-shadow:0 4px 15px rgba(0,0,0,.25)}
 .contact-fab-options{display:none;flex-direction:column;gap:10px}
@@ -55,7 +63,7 @@ footer a{color:#a5d6a7}
 .cookie-prefs-panel.open{display:block}
 .cookie-pref-row{display:flex;justify-content:space-between;padding:8px 0}
 body.cookie-lock{overflow:hidden!important}
-@media(max-width:600px){.form-grid{grid-template-columns:1fr}.form-grid textarea,.form-grid .full{grid-column:span 1}}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}.form-grid textarea,.form-grid .full{grid-column:span 1}header nav a{margin-left:10px;font-size:.88rem}}
 
 /* UX: form in evidenza + sticky bar preventivo */
 .form-block{background:#fff;border:2px solid var(--accent);border-radius:14px;padding:18px 16px;margin-top:18px;box-shadow:0 6px 20px rgba(46,125,50,.12)}
