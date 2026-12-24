@@ -55,7 +55,7 @@
   function addCards() {
     document.querySelectorAll('.product-card').forEach(function (card) {
       if (card.querySelector('.worn-thumb')) return;
-      var a = card.querySelector('a[href*=".html"]');
+      var a = card.matches('a[href*=".html"]') ? card : card.querySelector('a[href*=".html"]');
       if (!a) return;
       var info = MAP[fileOf(a.getAttribute('href'))];
       if (!info) return;
